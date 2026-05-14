@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TK Gesture Experience
 
-## Getting Started
+Interactive gesture-art project starter for:
+- hand tracking (`@mediapipe/hands`)
+- real-time neon drawing (`three.js` + React Three Fiber)
+- animation choreography (`gsap`)
+- sound (`howler`)
+- state flow (`zustand`)
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Current starter
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Full-screen cinematic canvas
+- Pointer-driven neon trail (placeholder for hand landmark input)
+- Zustand draw store
+- Clear control and background atmosphere layer
 
-## Learn More
+## Next build steps
 
-To learn more about Next.js, take a look at the following resources:
+1. Add `MediaPipe Hands` camera pipeline.
+2. Map index-finger landmark to drawing coordinates.
+3. Add gesture state machine (`idle`, `draw`, `grab`, `place`).
+4. Add stroke recognition for `TK` / `Tanvi` trigger.
+5. Trigger GSAP timeline: glow -> spin -> blossom burst.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Vercel
+1. Push repo to GitHub.
+2. Import repo in Vercel.
+3. Framework preset: `Next.js` (auto-detected).
+4. Deploy.
 
-## Deploy on Vercel
+### Cloudflare Pages
+1. Connect GitHub repo.
+2. Build command: `npm run build`
+3. Build output: `.next`
+4. Use Next.js support (Workers adapter flow if prompted).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Render
+1. Create new `Web Service` from GitHub.
+2. Build command: `npm run build`
+3. Start command: `npm run start`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Storage fit
+
+This project setup is lightweight and practical for your 2-4 GB cap. Keep media assets compressed and prefer sprite sheets over raw videos.
